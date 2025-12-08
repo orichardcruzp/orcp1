@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovatech Solutions | Desarrollo de Software a Medida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS */
+        :root {
+            --color-primary: #0A1931; /* Azul Oscuro (Casi Negro) */
+            --color-secondary: #1890FF; /* Azul Cian/Claro para acento */
+            --color-text: #333333;
+            --color-light: #F8F9FA;
+            --color-white: #FFFFFF;
+        }
+
+        /* Base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-light);
+            scroll-behavior: smooth;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Encabezado (Header) */
+        header {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--color-light);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--color-primary);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--color-secondary);
+            margin: 10px auto 0;
+        }
+
+        /* Sección Hero */
+        #hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('placeholder-fondo.jpg') no-repeat center center/cover; /* Reemplazar 'placeholder-fondo.jpg' con una imagen relevante */
+            color: var(--color-white);
+            text-align: center;
+            padding: 150px 20px;
+            height: 80vh; /* Altura de la ventana */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        #hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: var(--color-white);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background 0.3s ease, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0077D8; /* Un poco más oscuro que el secundario */
+            transform: translateY(-2px);
+        }
+
+        /* Sección Servicios */
+        #servicios {
+            background: var(--color-white);
+        }
+
+        .servicios-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .servicio-card {
+            background: var(--color-light);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            flex: 1 1 300px; /* Base para 3 columnas */
+            min-width: 250px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .servicio-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Iconos (usando un marcador de posición) */
+        .servicio-card .icon {
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Sección Proceso */
+        #proceso {
+            background: var(--color-light);
+        }
+
+        .proceso-steps {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            background: var(--color-secondary);
+            color: var(--color-white);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .step h4 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        /* Sección Contacto */
+        #contacto {
+            background: var(--color-primary);
+            color: var(--color-white);
+            text-align: center;
+        }
+
+        #contacto h2 {
+            color: var(--color-white);
+        }
+
+        #contacto form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #contacto input[type="text"],
+        #contacto input[type="email"],
+        #contacto textarea {
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        #contacto textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        #contacto .btn {
+            align-self: center;
+            width: 50%;
+        }
+
+        /* Pie de página (Footer) */
+        footer {
+            background: #071325; /* Un poco más oscuro que el primario */
+            color: var(--color-light);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Media Queries para Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Simplificado para móviles, se recomienda un menú hamburguesa */
+            }
+
+            #hero {
+                padding: 100px 20px;
+            }
+
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .servicios-grid, .proceso-steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                margin-bottom: 30px;
+            }
+
+            #contacto .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#hero" class="logo">Innovatech Solutions</a>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#proceso">Proceso</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h1>Desarrollo de Software a Medida</h1>
+            <p>Transformamos tus ideas en soluciones digitales robustas y escalables. Creamos el software que tu negocio realmente necesita.</p>
+            <a href="#contacto" class="btn">Comienza tu Proyecto Hoy</a>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="servicios">
+        <div class="container">
+            <h2>Nuestros Servicios Clave</h2>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <span class="icon">💡</span>
+                    <h3>Consultoría y Análisis</h3>
+                    <p>Definimos la estrategia y arquitectura perfecta antes de escribir la primera línea de código.</p>
+                </div>
+                <div class="servicio-card">
+                    <span class="icon">📱</span>
+                    <h3>Aplicaciones Móviles</h3>
+                    <p>Desarrollo nativo o multiplataforma para iOS y Android que impacten a tus usuarios.</p>
+                </div>
+                <div class="servicio-card">
+                    <span class="icon">☁️</span>
+                    <h3>Sistemas Empresariales (Web)</h3>
+                    <p>Plataformas web a medida, ERPs, CRMs y gestión de bases de datos complejos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="proceso">
+        <div class="container">
+            <h2>Nuestro Proceso Transparente</h2>
+            <div class="proceso-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Descubrimiento</h4>
+                    <p>Entendemos a fondo tus necesidades, objetivos y el mercado.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Diseño y Arquitectura</h4>
+                    <p>Creamos el diseño UI/UX y la estructura técnica del software.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Desarrollo Ágil</h4>
+                    <p>Programamos en ciclos cortos (Sprints) con entregas continuas y pruebas.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Despliegue y Soporte</h4>
+                    <p>Lanzamos el producto, monitorizamos el rendimiento y ofrecemos soporte post-lanzamiento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="contacto">
+        <div class="container">
+            <h2>¿Tienes un Proyecto en Mente?</h2>
+            <p>Cuéntanos sobre tu desafío. Estamos listos para ayudarte a construir el futuro de tu negocio.</p>
+            <form action="#" method="POST">
+                <input type="text" name="nombre" placeholder="Tu Nombre Completo" required>
+                <input type="email" name="email" placeholder="Tu Correo Electrónico" required>
+                <textarea name="mensaje" placeholder="Describe brevemente tu proyecto o consulta..." required></textarea>
+                <button type="submit" class="btn">Enviar Consulta</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Innovatech Solutions. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
